@@ -308,6 +308,17 @@ Para detener los servicios conservando los datos de MySQL:
 docker compose down
 ```
 
+### Despliegue en Render Free
+
+El archivo `render.yaml` configura un servicio web Docker gratuito que construye el `Dockerfile` de la raíz. Render Free no ofrece MySQL y su sistema de archivos es efímero; conecta el servicio a una base de datos MySQL remota persistente. TiDB Cloud Starter es una opción gratuita compatible con el protocolo MySQL, aunque no es el servidor MySQL oficial.
+
+1. Importa este repositorio como Blueprint en Render y selecciona la rama `main`.
+2. En las variables solicitadas, configura la URL JDBC, el usuario y la contraseña de la base MySQL remota. No uses las credenciales locales de Compose ni las guardes en Git.
+3. Antes de iniciar la aplicación, importa `docker/init.sql` en la base remota vacía. Hibernate valida el esquema existente y no crea tablas.
+4. Mantén el servicio de base de datos fuera de Render Free; sus servicios gratuitos pueden detenerse por inactividad y perder los cambios en el disco local.
+
+Los servicios web gratuitos de Render se suspenden tras 15 minutos sin tráfico y pueden tardar alrededor de un minuto en volver a responder.
+
 ## Ambientes
 
 ### Desarrollo
