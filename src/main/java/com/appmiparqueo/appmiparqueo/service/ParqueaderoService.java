@@ -176,10 +176,12 @@ public class ParqueaderoService {
         if (nuevaHoraFin == null || !nuevaHoraFin.isAfter(reserva.getHoraFinEstimada())) {
             throw new IllegalArgumentException("La nueva hora debe ampliar el período reservado.");
         }
-        ReservaRules.validatePeriod(reserva.getHoraInicio(), nuevaHoraFin);
+                ReservaRules.validatePeriod(reserva.getHoraInicio(), nuevaHoraFin);
+        final Integer reservaIdActual = reserva.getId();
         boolean conflicto = !reservaRepository.findOverlappingReservations(espacio.getId(),
                 List.of("reservada"), reserva.getHoraInicio(), nuevaHoraFin).stream()
-                .filter(otra -> !otra.getId().equals(reserva.getId())).toList().isEmpty();
+                .filter(otra -> !otra.getId().equals(reservaIdActual)).toList().isEmpty();
+
         if (conflicto) {
             throw new IllegalArgumentException("El espacio tiene otra reserva en ese período.");
         }

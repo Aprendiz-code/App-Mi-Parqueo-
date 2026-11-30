@@ -269,7 +269,44 @@ Los estados indican implementación en código, no ejecución verificada. La lec
 - Seguridad existente: BCrypt y sesión web con interceptor de acceso por rol. La aplicación no incorpora `spring-boot-starter-security`; no se ha documentado una política formal de CSRF, privacidad ni conservación de datos.
 - Pruebas: JUnit 5, Mockito y Spring Test, gestionados por Spring Boot Test. No se encontró una base en memoria ni configuración de perfil de pruebas.
 
-La arquitectura actual es una aplicación MVC monolítica con MySQL. Un contenedor o máquina virtual no es requisito para ejecutarla; podría servir para aislar versiones y reproducir un ambiente de integración, pero añadirlos requeriría decidir y mantener esa infraestructura. No se agregaron por asumir que fueran obligatorios.
+La arquitectura actual es una aplicación MVC monolítica con MySQL. Además de la ejecución local, el repositorio incluye una configuración Docker Compose con MySQL 8 y un contenedor Ubuntu 22.04 que ejecuta Apache como proxy inverso hacia Spring Boot.
+
+### Despliegue con Docker Compose
+
+Requiere Docker Desktop con contenedores Linux y Docker Compose. Desde la raíz del repositorio, construye e inicia los servicios:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+MySQL carga `docker/init.sql` al inicializar por primera vez su volumen persistente. Apache publica la aplicación en `http://localhost`; las credenciales de base de datos incluidas son únicamente para este entorno de demostración.
+
+Verifica el sistema operativo y Apache:
+
+```powershell
+docker compose exec app cat /etc/os-release
+docker compose exec app apache2 -v
+docker compose exec app service apache2 status
+```
+
+Verifica MySQL y las diez tablas:
+
+```powershell
+docker compose exec db mysql -uroot -proot -e "SELECT VERSION(); SHOW TABLES FROM miparqueo_db;"
+```
+
+Verifica la respuesta web de Spring Boot a través del proxy Apache:
+
+```powershell
+curl.exe -f http://localhost/login.html
+```
+
+Para detener los servicios conservando los datos de MySQL:
+
+```powershell
+docker compose down
+```
 
 ## Ambientes
 
