@@ -319,6 +319,10 @@ El archivo `render.yaml` configura un servicio web Docker gratuito que construye
 
 Los servicios web gratuitos de Render se suspenden tras 15 minutos sin tráfico y pueden tardar alrededor de un minuto en volver a responder.
 
+### Acceso mediante Vercel
+
+Vercel no ejecuta el backend Spring Boot ni el `Dockerfile` de este proyecto. `vercel.json` configura Vercel como proxy inverso hacia `https://app-mi-parqueo-web.onrender.com`; el backend Java y la conexión a TiDB permanecen en Render. Para que la URL de Vercel funcione, el servicio de Render debe seguir desplegado y accesible.
+
 ## Ambientes
 
 ### Desarrollo

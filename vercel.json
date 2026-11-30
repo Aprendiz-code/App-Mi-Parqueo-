@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://app-mi-parqueo-web.onrender.com/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://app-mi-parqueo-web.onrender.com/:path*"
+    }
+  ]
+}
